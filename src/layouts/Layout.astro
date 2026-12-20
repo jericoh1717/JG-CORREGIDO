@@ -4,7 +4,8 @@ import "../styles/global.css";
 
 const {
   title = "JG | NO SIGAS TENDENCIAS. CRÉALAS.",
-  description = "JG: joyería y moda para expresar tu estilo, personalidad y presencia."
+  description = "JG: joyería y moda para expresar tu estilo, personalidad y presencia.",
+  noindex = false
 } = Astro.props;
 
 const canonicalURL = new URL(
@@ -25,15 +26,19 @@ const ogImageURL = new URL(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- GOOGLE SEARCH CONSOLE -->
-    <metas
+    <meta
       name="google-site-verification"
       content="V1gP6NZkM2BQcfEDhNEXTtZ851RVS-jNjXCZ2Nm8QM8"
     />
 
     <!-- SEO -->
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonicalURL} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, nofollow" : "index, follow"}
+    />
+    <link rel="canonical" href={canonicalURL.href} />
 
     <!-- FAVICONS -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -45,27 +50,31 @@ const ogImageURL = new URL(
     <meta property="og:site_name" content="JG" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={ogImageURL} />
-    <meta property="og:image:alt" content="JG - NO SIGAS TENDENCIAS. CRÉALAS." />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:image" content={ogImageURL.href} />
+    <meta
+      property="og:image:alt"
+      content="JG - NO SIGAS TENDENCIAS. CRÉALAS."
+    />
     <meta property="og:locale" content="es_EC" />
 
     <!-- TWITTER CARDS -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageURL} />
-    <meta name="twitter:image:alt" content="JG - NO SIGAS TENDENCIAS. CRÉALAS." />
+    <meta name="twitter:image" content={ogImageURL.href} />
+    <meta
+      name="twitter:image:alt"
+      content="JG - NO SIGAS TENDENCIAS. CRÉALAS."
+    />
 
     <meta name="theme-color" content="#08080B" />
-
-    <title>{title}</title>
   </head>
 
   <body>
     <slot />
 
-    <!-- JG-CURSOR-PERSONALIZADO -->
+    <!-- CURSOR PERSONALIZADO JG -->
     <style is:global>
       @media (pointer: fine) {
         html.jg-cursor-ready,

@@ -12,6 +12,7 @@ const producto = Astro.url.searchParams.get("producto") || "Producto JG";
 
   <main class="pedido">
     <div class="pedido-contenedor">
+
       <div class="pedido-titulo">
         <span class="eyebrow">JG — FINALIZAR COMPRA</span>
         <h1>Tu próximo <span>estilo.</span></h1>
@@ -19,10 +20,14 @@ const producto = Astro.url.searchParams.get("producto") || "Producto JG";
       </div>
 
       <form id="formPedido">
+
+        <!-- PRODUCTO -->
         <section class="bloque">
           <span class="numero">01</span>
+
           <div class="bloque-contenido">
             <h2>Tu producto</h2>
+
             <div class="producto-seleccionado">
               <span>PRODUCTO SELECCIONADO</span>
               <h3>{producto}</h3>
@@ -30,54 +35,98 @@ const producto = Astro.url.searchParams.get("producto") || "Producto JG";
           </div>
         </section>
 
+        <!-- DATOS PERSONALES -->
         <section class="bloque">
           <span class="numero">02</span>
+
           <div class="bloque-contenido">
             <h2>Datos personales</h2>
 
             <label for="nombre">Nombre completo</label>
-            <input id="nombre" type="text" name="nombre"
-              placeholder="Tu nombre y apellido" autocomplete="name" required />
+            <input
+              id="nombre"
+              type="text"
+              name="nombre"
+              placeholder="Tu nombre y apellido"
+              autocomplete="name"
+              required
+            />
 
             <label for="telefono">Teléfono / WhatsApp</label>
-            <input id="telefono" type="tel" name="telefono"
-              placeholder="09XXXXXXXX" autocomplete="tel" required />
+            <input
+              id="telefono"
+              type="tel"
+              name="telefono"
+              placeholder="09XXXXXXXX"
+              autocomplete="tel"
+              required
+              pattern="[0-9+\s()-]{7,20}"
+            />
 
             <label for="correo">Correo electrónico</label>
-            <input id="correo" type="email" name="correo"
-              placeholder="correo@ejemplo.com" autocomplete="email" required />
+            <input
+              id="correo"
+              type="email"
+              name="correo"
+              placeholder="correo@ejemplo.com"
+              autocomplete="email"
+              required
+            />
           </div>
         </section>
 
+        <!-- DIRECCIÓN -->
         <section class="bloque">
           <span class="numero">03</span>
+
           <div class="bloque-contenido">
             <h2>Dirección de entrega</h2>
 
             <label for="ciudad">Provincia / Ciudad</label>
-            <input id="ciudad" type="text" name="ciudad"
-              placeholder="Ej. Quito, Pichincha" autocomplete="address-level2" required />
+            <input
+              id="ciudad"
+              type="text"
+              name="ciudad"
+              placeholder="Ej. Quito, Pichincha"
+              autocomplete="address-level2"
+              required
+            />
 
             <label for="direccion">Dirección completa</label>
-            <input id="direccion" type="text" name="direccion"
+            <input
+              id="direccion"
+              type="text"
+              name="direccion"
               placeholder="Calle principal, número y calle secundaria"
-              autocomplete="street-address" required />
+              autocomplete="street-address"
+              required
+            />
 
             <label for="referencia">Referencia para llegar</label>
-            <textarea id="referencia" name="referencia"
+            <textarea
+              id="referencia"
+              name="referencia"
               placeholder="Ej. Casa de dos pisos, junto a una tienda..."
-              rows="3"></textarea>
+              rows="3"
+            ></textarea>
           </div>
         </section>
 
+        <!-- MÉTODO DE PAGO -->
         <section class="bloque">
           <span class="numero">04</span>
+
           <div class="bloque-contenido">
             <h2>Método de pago</h2>
 
             <label class="opcion">
-              <input type="radio" name="pago"
-                value="Efectivo contra entrega" required />
+              <input
+                type="radio"
+                name="pago"
+                value="Efectivo contra entrega"
+                required
+              />
+
               <span>
                 <strong>Efectivo contra entrega</strong>
                 <small>Paga cuando recibas tu pedido.</small>
@@ -85,8 +134,12 @@ const producto = Astro.url.searchParams.get("producto") || "Producto JG";
             </label>
 
             <label class="opcion">
-              <input type="radio" name="pago"
-                value="Transferencia bancaria" />
+              <input
+                type="radio"
+                name="pago"
+                value="Transferencia bancaria"
+              />
+
               <span>
                 <strong>Transferencia bancaria</strong>
                 <small>Te proporcionaremos los datos para realizar el pago.</small>
@@ -95,7 +148,9 @@ const producto = Astro.url.searchParams.get("producto") || "Producto JG";
           </div>
         </section>
 
+        <!-- FINALIZAR PEDIDO -->
         <div class="pedido-final">
+
           <p>
             Al continuar, se abrirá WhatsApp con el resumen de tu pedido
             para que puedas enviarlo.
@@ -106,7 +161,9 @@ const producto = Astro.url.searchParams.get("producto") || "Producto JG";
           </button>
 
           <p id="mensaje" class="mensaje" aria-live="polite"></p>
+
         </div>
+
       </form>
     </div>
   </main>
@@ -350,7 +407,6 @@ const producto = Astro.url.searchParams.get("producto") || "Producto JG";
 
 <script>
   const formulario = document.querySelector<HTMLFormElement>("#formPedido");
-  const mensaje = document.querySelector<HTMLParagraphElement>("#mensaje");
 
   formulario?.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -359,31 +415,46 @@ const producto = Astro.url.searchParams.get("producto") || "Producto JG";
 
     const datos = new FormData(formulario);
 
-    // WhatsApp oficial de JG.
+    // Número oficial de WhatsApp de JG.
     const numeroWhatsApp = "593987181605";
 
-    // Obtener automáticamente el producto seleccionado.
+    // Producto seleccionado.
     const nombreProducto =
-      document.querySelector(".producto-seleccionado h3")?.textContent?.trim()
-      || "Producto JG";
+      document.querySelector(".producto-seleccionado h3")
+        ?.textContent?.trim() || "Producto JG";
 
-    // Preparar el resumen del pedido.
+    // Resumen del pedido.
     const resumen = [
       "¡Hola! Quiero realizar un pedido de JG.",
       "",
+      "DETALLES DEL PEDIDO",
+      "----------------------",
       `Producto: ${nombreProducto}`,
+      "",
+      "DATOS DEL CLIENTE",
+      "----------------------",
       `Nombre: ${datos.get("nombre")}`,
       `Teléfono: ${datos.get("telefono")}`,
       `Correo: ${datos.get("correo")}`,
+      "",
+      "DIRECCIÓN DE ENTREGA",
+      "----------------------",
       `Ciudad: ${datos.get("ciudad")}`,
       `Dirección: ${datos.get("direccion")}`,
       `Referencia: ${datos.get("referencia") || "No especificada"}`,
-      `Método de pago: ${datos.get("pago")}`,
+      "",
+      "MÉTODO DE PAGO",
+      "----------------------",
+      `${datos.get("pago")}`,
+      "",
+      "Quedo atento a la confirmación de mi pedido. ¡Gracias!"
     ].join("\n");
 
-    // Abrir WhatsApp con todos los datos.
+    // Crear enlace de WhatsApp.
     const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(resumen)}`;
 
+    // Abrir WhatsApp.
     window.open(url, "_blank", "noopener,noreferrer");
   });
 </script>
+    

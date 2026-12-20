@@ -1,17 +1,29 @@
+
 ---
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Nosotros from "../components/Nosotros.astro";
 import Footer from "../components/Footer.astro";
 ---
-<Layout title="Nosotros | JG">
+
+<Layout
+  title="Nosotros | JG — Accesorios y estilo"
+  description="Conoce JG, una marca de accesorios que conecta moda, versatilidad e identidad personal. Descubre nuestra propuesta de estilo."
+>
   <Header />
+
   <main>
     <Nosotros />
+
     <section class="section">
       <h2>Versatilidad, presencia e innovación.</h2>
-      <p class="about-description">Nuestra propuesta busca conectar la moda con la identidad personal, ofreciendo accesorios que acompañen diferentes formas de expresión.</p>
+
+      <p class="about-description">
+        Nuestra propuesta busca conectar la moda con la identidad personal,
+        ofreciendo accesorios que acompañen diferentes formas de expresión.
+      </p>
     </section>
   </main>
+
   <Footer />
 </Layout>

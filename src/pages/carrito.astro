@@ -1,9 +1,14 @@
-﻿---
+﻿
+---
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 ---
 
-<Layout>
+<Layout
+  title="Mi carrito de compras | JG"
+  description="Revisa los accesorios seleccionados y prepara tu pedido en JG."
+  noindex={true}
+>
   <Header />
 
   <main class="pagina-carrito">
@@ -60,19 +65,31 @@ import Header from "../components/Header.astro";
     );
 
     total.textContent = cantidadTotal;
-    const importeTotal = productos.reduce((suma, producto) => suma + producto.precio * producto.cantidad, 0);
-    totalPrecio.textContent = importeTotal.toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+    const importeTotal = productos.reduce(
+      (suma, producto) =>
+        suma + producto.precio * producto.cantidad,
+      0
+    );
+
+    totalPrecio.textContent = importeTotal.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD"
+    });
+
     resumen.hidden = productos.length === 0;
 
     if (productos.length === 0) {
       const vacio = document.createElement("div");
       vacio.className = "carrito-vacio";
+
       vacio.innerHTML = `
         <div class="icono-vacio">🛒</div>
         <h2>TU CARRITO ESTÁ VACÍO</h2>
         <p>Descubre nuestra colección y encuentra tu próximo favorito.</p>
         <a href="/coleccion">EXPLORAR COLECCIÓN →</a>
       `;
+
       lista.appendChild(vacio);
       return;
     }
@@ -100,10 +117,18 @@ import Header from "../components/Header.astro";
 
       const precio = document.createElement("p");
       precio.className = "precio-unitario";
-      precio.textContent = `Precio: ${Number(producto.precio).toLocaleString("en-US", { style: "currency", currency: "USD" })}`;
+      precio.textContent = `Precio: ${Number(producto.precio).toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD"
+      })}`;
+
       const subtotal = document.createElement("strong");
       subtotal.className = "subtotal-producto";
-      subtotal.textContent = `Subtotal: ${(Number(producto.precio) * (Number(producto.cantidad) || 1)).toLocaleString("en-US", { style: "currency", currency: "USD" })}`;
+      subtotal.textContent = `Subtotal: ${(Number(producto.precio) * (Number(producto.cantidad) || 1)).toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD"
+      })}`;
+
       informacion.append(tipo, nombre, descripcion, precio, subtotal);
 
       const controles = document.createElement("div");
@@ -123,12 +148,18 @@ import Header from "../components/Header.astro";
       mas.setAttribute("aria-label", "Aumentar cantidad");
 
       menos.addEventListener("click", () => {
-        cambiarCantidad(producto.id, Math.max(1, (Number(producto.cantidad) || 1) - 1));
+        cambiarCantidad(
+          producto.id,
+          Math.max(1, (Number(producto.cantidad) || 1) - 1)
+        );
         renderizarCarrito();
       });
 
       mas.addEventListener("click", () => {
-        cambiarCantidad(producto.id, (Number(producto.cantidad) || 1) + 1);
+        cambiarCantidad(
+          producto.id,
+          (Number(producto.cantidad) || 1) + 1
+        );
         renderizarCarrito();
       });
 
@@ -138,6 +169,7 @@ import Header from "../components/Header.astro";
       eliminar.className = "eliminar";
       eliminar.type = "button";
       eliminar.textContent = "ELIMINAR";
+
       eliminar.addEventListener("click", () => {
         eliminarDelCarrito(producto.id);
         renderizarCarrito();
@@ -378,4 +410,3 @@ import Header from "../components/Header.astro";
     }
   }
 </style>
-

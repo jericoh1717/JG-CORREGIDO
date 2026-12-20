@@ -3,11 +3,21 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Página no encontrada | JG">
+<Layout
+  title="Página no encontrada | JG"
+  description="La página que buscas no está disponible. Regresa al inicio y descubre los productos y accesorios de JG."
+  noindex={true}
+>
   <main class="error">
     <span>404</span>
+
     <h1>ESTA PÁGINA NO EXISTE.</h1>
-    <p>Lo sentimos, parece que te has perdido. Pero todavía puedes descubrir JG.</p>
+
+    <p>
+      Lo sentimos, parece que te has perdido.
+      Pero todavía puedes descubrir JG.
+    </p>
+
     <a href="/">VOLVER AL INICIO</a>
   </main>
 </Layout>
@@ -51,9 +61,16 @@ import Layout from "../layouts/Layout.astro";
     text-decoration: none;
     font-weight: bold;
     border-radius: 5px;
+    transition: background .2s, transform .2s;
   }
 
   .error a:hover {
     background: white;
+    transform: translateY(-2px);
+  }
+
+  .error a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
   }
 </style>
