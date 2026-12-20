@@ -1,5 +1,4 @@
-
 User-agent: *
 Allow: /
 
-Sitemap: https://TU-DOMINIO.com/sitemap-index.xml
+Sitemap: https://jg-corregido.jericoh1717.workers.dev/sitemap-index.xml
