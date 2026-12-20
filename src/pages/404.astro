@@ -1,0 +1,59 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Página no encontrada | JG">
+  <main class="error">
+    <span>404</span>
+    <h1>ESTA PÁGINA NO EXISTE.</h1>
+    <p>Lo sentimos, parece que te has perdido. Pero todavía puedes descubrir JG.</p>
+    <a href="/">VOLVER AL INICIO</a>
+  </main>
+</Layout>
+
+<style>
+  .error {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: #111;
+    color: white;
+  }
+
+  .error span {
+    font-size: clamp(100px, 20vw, 180px);
+    font-weight: 900;
+    color: #a58aff;
+    line-height: 1;
+  }
+
+  .error h1 {
+    font-size: clamp(25px, 5vw, 42px);
+    margin: 20px 0 10px;
+  }
+
+  .error p {
+    color: #ccc;
+    max-width: 450px;
+    line-height: 1.6;
+  }
+
+  .error a {
+    margin-top: 25px;
+    padding: 14px 25px;
+    background: #a58aff;
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+  }
+
+  .error a:hover {
+    background: white;
+  }
+</style>
